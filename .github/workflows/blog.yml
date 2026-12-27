@@ -1,0 +1,32 @@
+name: blog-telegram
+
+on:
+  schedule:
+    - cron: "23 8,12,16,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: blog-telegram
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node blog.js
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+      - name: save
+        if: always()
+        run: |
+          [ -f blog-state.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog-state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "blog state"
+          git pull --rebase
+          git push
