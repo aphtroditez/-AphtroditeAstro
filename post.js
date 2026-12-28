@@ -194,7 +194,7 @@ function message(d) {
   add("نصيحة اليوم", TIPS[d.dayNum % TIPS.length]);
   if (CONFIG.wird.length) add("ورد اليوم", esc(CONFIG.wird[d.dayNum % CONFIG.wird.length]));
   if (CONFIG.signature) out.push(esc(CONFIG.signature));
-  out.push("<i>الساعات بتوقيت غرينتش" + (CONFIG.gmtOffset ? " " + (CONFIG.gmtOffset > 0 ? "+" : "") + CONFIG.gmtOffset : "") + ". محتوى للترفيه والتأمل، ولا يغني عن رأي الطبيب.</i>");
+  out.push("<i>الساعات بتوقيت غرينتش" + (CONFIG.gmtOffset ? " " + (CONFIG.gmtOffset > 0 ? "+" : "") + CONFIG.gmtOffset : "") + ". </i>");
   return out.join("\n\n");
 }
 
